@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passwort-Sicherheit Analyse | Denkweisen Projekt</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🔐</span>
+                <span class="logo-text">Passwort-Sicherheit</span>
+            </a>
+            <button class="nav-toggle" aria-label="Navigation umschalten">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Startseite</a></li>
+                <li><a href="tester.html" class="nav-link">Passwort-Tester</a></li>
+                <li><a href="grundlagen.html" class="nav-link">Grundlagen</a></li>
+                <li><a href="analyse.html" class="nav-link">Normenanalyse</a></li>
+                <li><a href="about.html" class="nav-link">Quellen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Passwort-Sicherheit kritisch betrachtet</h1>
+                <p class="hero-subtitle">Eine Analyse gängiger Sicherheitsnormen durch die Linse von <span class="highlight-scientific">Scientific Thinking</span> und <span class="highlight-criminal">Criminal Thinking</span></p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">81%</span>
+                        <span class="stat-label">aller Datenlecks durch schwache Passwörter</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">123456</span>
+                        <span class="stat-label">meist verwendetes Passwort weltweit</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">90 Tage</span>
+                        <span class="stat-label">typische Rotationsanforderung — aber hilft das?</span>
+                    </div>
+                </div>
+                <a href="tester.html" class="btn btn-primary">Passwort testen</a>
+            </div>
+        </section>
+
+        <section class="denkweisen">
+            <div class="container">
+                <h2 class="section-title">Zwei Denkweisen, eine Frage</h2>
+                <p class="section-intro">Machen die etablierten Passwort-Sicherheitsnormen wirklich Sinn? Wir untersuchen sie aus zwei verschiedenen Perspektiven.</p>
+
+                <div class="denkweisen-grid">
+                    <div class="denkweise-card scientific">
+                        <div class="card-icon">🔬</div>
+                        <h3>Scientific Thinking</h3>
+                        <p>Wissenschaftliches Denken basiert auf <strong>Zweifel und kritischer Analyse</strong>. Jede Hypothese muss überprüfbar und widerlegbar sein.</p>
+                        <ul class="card-list">
+                            <li>Hinterfragen von Annahmen</li>
+                            <li>Suche nach empirischen Belegen</li>
+                            <li>Berücksichtigung von Forschungsergebnissen</li>
+                            <li>Ablehnung von "Security Theater"</li>
+                        </ul>
+                        <p class="card-question">Frage: Basieren Passwort-Normen auf wissenschaftlichen Erkenntnissen oder nur auf Vermutungen?</p>
+                    </div>
+
+                    <div class="denkweise-card criminal">
+                        <div class="card-icon">🎭</div>
+                        <h3>Criminal Thinking</h3>
+                        <p>Die Perspektive des Angreifers einzunehmen bedeutet, <strong>Schwachstellen zu identifizieren</strong>, die andere übersehen.</p>
+                        <ul class="card-list">
+                            <li>Layer 8 Problem: Der Mensch als Schwachstelle</li>
+                            <li>Vorhersehbare Nutzerverhalten ausnutzen</li>
+                            <li>Umgehung technischer Maßnahmen</li>
+                            <li>Social Engineering Perspektive</li>
+                        </ul>
+                        <p class="card-question">Frage: Wie würde ein Angreifer die aktuellen Sicherheitsmaßnahmen umgehen?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="navigation-cards">
+            <div class="container">
+                <h2 class="section-title">Entdecken Sie mehr</h2>
+
+                <div class="cards-grid">
+                    <a href="tester.html" class="nav-card">
+                        <div class="nav-card-icon">🔑</div>
+                        <h3>Passwort-Tester</h3>
+                        <p>Testen Sie Ihr Passwort in Echtzeit. Erhalten Sie detailliertes Feedback zu Stärken und Schwächen.</p>
+                        <span class="nav-card-arrow">→</span>
+                    </a>
+
+                    <a href="analyse.html" class="nav-card">
+                        <div class="nav-card-icon">📊</div>
+                        <h3>Normenanalyse</h3>
+                        <p>Sechs gängige Passwort-Normen kritisch analysiert aus wissenschaftlicher und krimineller Perspektive.</p>
+                        <span class="nav-card-arrow">→</span>
+                    </a>
+
+                    <a href="about.html" class="nav-card">
+                        <div class="nav-card-icon">📚</div>
+                        <h3>Quellen</h3>
+                        <p>Alle wissenschaftlichen Quellen und Referenzen, die für dieses Projekt verwendet wurden.</p>
+                        <span class="nav-card-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="problem-statement">
+            <div class="container">
+                <h2 class="section-title">Das Problem</h2>
+                <div class="problem-content">
+                    <div class="problem-text">
+                        <p>Viele Passwort-Sicherheitsnormen basieren auf einem <strong>fundamentalen Fehler</strong>: Sie nehmen an, dass technisch korrekte Maßnahmen automatisch zu mehr Sicherheit führen.</p>
+                        <p>Dabei wird das <strong>menschliche Element</strong> — das sogenannte "Layer 8 Problem" — oft ignoriert. Komplexe Anforderungen führen nicht zu stärkeren Passwörtern, sondern zu:</p>
+                        <ul>
+                            <li>Vorhersehbaren Mustern (<code>Password1!</code> → <code>Password2!</code>)</li>
+                            <li>Aufgeschriebenen Passwörtern</li>
+                            <li>Wiederverwendung über mehrere Dienste</li>
+                            <li>Frustration und Umgehungsversuchen</li>
+                        </ul>
+                    </div>
+                    <div class="problem-quote">
+                        <blockquote>
+                            "Users are not the enemy."
+                            <cite>— Adams & Sasse, 1999</cite>
+                        </blockquote>
+                        <blockquote>
+                            "Verifiers SHOULD NOT impose other composition rules (e.g., requiring mixtures of different character types) for memorized secrets."
+                            <cite>— NIST SP 800-63B, 2017</cite>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Ein Projekt im Rahmen des Kurses "Denkweisen der Informatik"</p>
+            <p class="footer-sub">Analyse von Passwort-Sicherheitsnormen durch Scientific Thinking und Criminal Thinking</p>
+            <p class="footer-team">Stefan Mallaun und Emir Takhaviev</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

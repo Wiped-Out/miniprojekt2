@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passwort-Tester | Passwort-Sicherheit Analyse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/tester.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🔐</span>
+                <span class="logo-text">Passwort-Sicherheit</span>
+            </a>
+            <button class="nav-toggle" aria-label="Navigation umschalten">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Startseite</a></li>
+                <li><a href="tester.html" class="nav-link active">Passwort-Tester</a></li>
+                <li><a href="grundlagen.html" class="nav-link">Grundlagen</a></li>
+                <li><a href="analyse.html" class="nav-link">Normenanalyse</a></li>
+                <li><a href="about.html" class="nav-link">Quellen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="tester-hero">
+            <div class="container">
+                <h1>Passwort-Tester</h1>
+                <p class="tester-intro">Analysieren Sie Ihr Passwort in Echtzeit und erfahren Sie, wie es aus wissenschaftlicher und krimineller Perspektive bewertet wird.</p>
+            </div>
+        </section>
+
+        <section class="tester-main">
+            <div class="container">
+                <div class="tester-grid">
+                    <div class="tester-input-section">
+                        <div class="input-wrapper">
+                            <label for="password-input">Passwort eingeben</label>
+                            <div class="password-field">
+                                <input type="password" id="password-input" placeholder="Geben Sie ein Passwort ein..." autocomplete="off">
+                                <button type="button" id="toggle-visibility" class="visibility-btn" aria-label="Passwort anzeigen/verbergen">
+                                    <span class="eye-icon">👁</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="strength-meter">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                            <div class="strength-label">
+                                <span id="strength-text">Geben Sie ein Passwort ein</span>
+                                <span id="entropy-display"></span>
+                            </div>
+                        </div>
+
+                        <div class="time-to-crack" id="crack-time-section" style="display: none;">
+                            <h3>Geschätzte Zeit zum Knacken</h3>
+                            <div class="crack-times">
+                                <div class="crack-time-item">
+                                    <span class="attack-type">Online-Angriff</span>
+                                    <span class="time-value" id="online-crack-time">-</span>
+                                </div>
+                                <div class="crack-time-item">
+                                    <span class="attack-type">Offline-Angriff (langsamer Hash)</span>
+                                    <span class="time-value" id="offline-slow-crack-time">-</span>
+                                </div>
+                                <div class="crack-time-item">
+                                    <span class="attack-type">Offline-Angriff (schneller Hash)</span>
+                                    <span class="time-value" id="offline-fast-crack-time">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hibp-section">
+                            <button type="button" id="check-hibp" class="btn btn-secondary" disabled>
+                                <span class="btn-icon">🔍</span>
+                                Auf Datenlecks prüfen
+                            </button>
+                            <div id="hibp-result" class="hibp-result"></div>
+                            <div class="hibp-warning">
+                                <span class="warning-icon">ℹ️</span>
+                                <p><strong>Hinweis zur Privatsphäre:</strong> Wir verwenden die Have I Been Pwned API mit k-Anonymity. Nur die ersten 5 Zeichen des SHA-1-Hashes werden übertragen — Ihr Passwort verlässt Ihren Browser nicht im Klartext.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tester-feedback-section">
+                        <h2>Analyse</h2>
+
+                        <div class="feedback-checklist" id="feedback-checklist">
+                            <div class="checklist-item" data-check="length">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Mindestens 12 Zeichen</span>
+                            </div>
+                            <div class="checklist-item" data-check="lowercase">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Kleinbuchstaben (a-z)</span>
+                            </div>
+                            <div class="checklist-item" data-check="uppercase">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Großbuchstaben (A-Z)</span>
+                            </div>
+                            <div class="checklist-item" data-check="numbers">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Zahlen (0-9)</span>
+                            </div>
+                            <div class="checklist-item" data-check="special">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Sonderzeichen (!@#$%...)</span>
+                            </div>
+                            <div class="checklist-item" data-check="common">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Nicht in Top-10.000 Passwörtern</span>
+                            </div>
+                            <div class="checklist-item" data-check="patterns">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Keine einfachen Muster</span>
+                            </div>
+                            <div class="checklist-item" data-check="leet">
+                                <span class="check-icon">○</span>
+                                <span class="check-text">Kein einfaches Leet-Speak</span>
+                            </div>
+                        </div>
+
+                        <div class="warnings-section" id="warnings-section" style="display: none;">
+                            <h3>Warnungen</h3>
+                            <ul id="warnings-list"></ul>
+                        </div>
+
+                        <div class="perspective-tabs">
+                            <button class="tab-btn active" data-tab="scientific">🔬 Scientific</button>
+                            <button class="tab-btn" data-tab="criminal">🎭 Criminal</button>
+                        </div>
+
+                        <div class="perspective-content">
+                            <div class="tab-content active" id="tab-scientific">
+                                <div id="scientific-feedback">
+                                    <p class="empty-state">Geben Sie ein Passwort ein, um eine wissenschaftliche Analyse zu erhalten.</p>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="tab-criminal">
+                                <div id="criminal-feedback">
+                                    <p class="empty-state">Geben Sie ein Passwort ein, um eine Analyse aus Angreifer-Perspektive zu erhalten.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="generator-section">
+            <div class="container">
+                <h2>Passwort-Generator</h2>
+                <p class="generator-intro">Generieren Sie ein sicheres Passwort mit kryptografisch sicheren Zufallszahlen.</p>
+
+                <div class="generator-tabs">
+                    <button class="gen-tab-btn active" data-gen-type="random">Zufällig</button>
+                    <button class="gen-tab-btn" data-gen-type="passphrase">Passphrase</button>
+                </div>
+
+                <div class="generator-content">
+                    <div class="gen-tab-content active" id="gen-random">
+                        <div class="generator-options">
+                            <div class="option-group">
+                                <label for="random-length">Länge: <span id="random-length-value">16</span></label>
+                                <input type="range" id="random-length" min="8" max="64" value="16">
+                            </div>
+                            <div class="option-group checkboxes">
+                                <label><input type="checkbox" id="include-uppercase" checked> Großbuchstaben (A-Z)</label>
+                                <label><input type="checkbox" id="include-lowercase" checked> Kleinbuchstaben (a-z)</label>
+                                <label><input type="checkbox" id="include-numbers" checked> Zahlen (0-9)</label>
+                                <label><input type="checkbox" id="include-special" checked> Sonderzeichen</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gen-tab-content" id="gen-passphrase">
+                        <div class="generator-options">
+                            <div class="option-group">
+                                <label for="word-count">Anzahl Wörter: <span id="word-count-value">4</span></label>
+                                <input type="range" id="word-count" min="3" max="8" value="4">
+                            </div>
+                            <div class="option-group">
+                                <label for="separator">Trennzeichen:</label>
+                                <select id="separator">
+                                    <option value="-">Bindestrich (-)</option>
+                                    <option value="_">Unterstrich (_)</option>
+                                    <option value=" ">Leerzeichen</option>
+                                    <option value=".">Punkt (.)</option>
+                                    <option value="">Keins</option>
+                                </select>
+                            </div>
+                            <div class="option-group checkboxes">
+                                <label><input type="checkbox" id="capitalize-words"> Wörter großschreiben</label>
+                                <label><input type="checkbox" id="add-number"> Zahl hinzufügen</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="generated-password-section">
+                        <div class="generated-password-wrapper">
+                            <input type="text" id="generated-password" readonly placeholder="Klicken Sie auf 'Generieren'">
+                            <button type="button" id="copy-password" class="copy-btn" title="Kopieren">
+                                <span>📋</span>
+                            </button>
+                        </div>
+                        <button type="button" id="generate-btn" class="btn btn-primary">
+                            <span class="btn-icon">🎲</span>
+                            Generieren
+                        </button>
+                    </div>
+
+                    <div id="copy-feedback" class="copy-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tester-info">
+            <div class="container">
+                <h2>Wie funktioniert die Analyse?</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Entropie-Berechnung</h3>
+                        <p>Die Entropie misst die "Zufälligkeit" eines Passworts in Bits. Je höher die Entropie, desto mehr Versuche sind zum Knacken nötig. Ein Passwort mit 60 Bits Entropie erfordert im Durchschnitt 2<sup>59</sup> Versuche.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Wörterbuch-Check</h3>
+                        <p>Wir prüfen gegen eine Liste der 10.000 häufigsten Passwörter. Diese werden bei Brute-Force-Angriffen zuerst getestet und sind daher besonders unsicher.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Muster-Erkennung</h3>
+                        <p>Tastaturmuster (qwerty, 123456), Wiederholungen (aaa, 111) und einfache Substitutionen (@ für a, 3 für e) werden erkannt und gewarnt.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Have I Been Pwned</h3>
+                        <p>Die HIBP-Datenbank enthält über 600 Millionen kompromittierte Passwörter aus bekannten Datenlecks. Die Prüfung erfolgt anonymisiert über k-Anonymity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Ein Projekt im Rahmen des Kurses "Denkweisen der Informatik"</p>
+            <p class="footer-sub">Analyse von Passwort-Sicherheitsnormen durch Scientific Thinking und Criminal Thinking</p>
+            <p class="footer-team">Stefan Mallaun und Emir Takhaviev</p>
+        </div>
+    </footer>
+
+    <script src="js/common-passwords.js"></script>
+    <script src="js/wordlist.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/hibp.js"></script>
+    <script src="js/tester.js"></script>
+    <script src="js/generator.js"></script>
+</body>
+</html>

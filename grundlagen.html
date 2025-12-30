@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grundlagen | Passwort-Sicherheit Analyse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🔐</span>
+                <span class="logo-text">Passwort-Sicherheit</span>
+            </a>
+            <button class="nav-toggle" aria-label="Navigation umschalten">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Startseite</a></li>
+                <li><a href="tester.html" class="nav-link">Passwort-Tester</a></li>
+                <li><a href="grundlagen.html" class="nav-link active">Grundlagen</a></li>
+                <li><a href="analyse.html" class="nav-link">Normenanalyse</a></li>
+                <li><a href="about.html" class="nav-link">Quellen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="grundlagen-hero">
+            <div class="container">
+                <h1>Grundlagen der Passwort-Sicherheit</h1>
+                <p class="grundlagen-intro">Bevor wir Sicherheitsnormen analysieren, müssen wir verstehen, wie Passwörter gespeichert und angegriffen werden. Diese Grundlagen sind essentiell für das Verständnis von Scientific und Criminal Thinking.</p>
+            </div>
+        </section>
+
+        <section class="concepts-section">
+            <div class="container">
+                <div class="concept-block">
+                    <div class="concept-header">
+                        <span class="concept-icon">🔐</span>
+                        <h3>Was ist ein Hash?</h3>
+                    </div>
+                    <div class="concept-content">
+                        <p>Ein <strong>Hash</strong> ist eine Einweg-Transformation eines Passworts in eine scheinbar zufällige Zeichenkette fester Länge. Seriöse Dienste speichern niemals Ihr Passwort im Klartext — sie speichern nur den Hash.</p>
+
+                        <div class="hash-example">
+                            <div class="hash-row">
+                                <span class="hash-label">Passwort:</span>
+                                <code>geheim123</code>
+                            </div>
+                            <div class="hash-arrow">↓ SHA-256</div>
+                            <div class="hash-row">
+                                <span class="hash-label">Hash:</span>
+                                <code class="hash-value">a8f5f167f44f4964e6c998dee827110c...</code>
+                            </div>
+                        </div>
+
+                        <h4>Eigenschaften von Hash-Funktionen</h4>
+                        <ul>
+                            <li><strong>Einweg:</strong> Aus dem Hash kann das Passwort nicht zurückgerechnet werden</li>
+                            <li><strong>Deterministisch:</strong> Gleiches Passwort → immer gleicher Hash</li>
+                            <li><strong>Kleine Änderung → komplett anderer Hash:</strong> "geheim123" und "geheim124" haben völlig unterschiedliche Hashes</li>
+                            <li><strong>Feste Länge:</strong> Egal wie lang das Passwort, der Hash hat immer die gleiche Länge</li>
+                        </ul>
+
+                        <h4>Wie Angreifer Hashes knacken</h4>
+                        <p>Bei einem Datenleck werden <strong>Hashes gestohlen, nicht Passwörter</strong>. Angreifer versuchen dann, die ursprünglichen Passwörter zu rekonstruieren:</p>
+
+                        <ol class="attack-steps">
+                            <li><strong>Dictionary Attack:</strong> Der Angreifer hasht bekannte Passwörter (z.B. "password123") und vergleicht mit den gestohlenen Hashes. Stimmt ein Hash überein, ist das Passwort gefunden.</li>
+                            <li><strong>Brute Force:</strong> Systematisches Durchprobieren aller Kombinationen — bei kurzen Passwörtern sehr effektiv. Moderne GPUs können Milliarden Hashes pro Sekunde berechnen.</li>
+                            <li><strong>Rainbow Tables:</strong> Vorberechnete Tabellen mit Millionen von Hash-Passwort-Paaren für schnelles Nachschlagen. Werden durch "Salting" unwirksam gemacht.</li>
+                            <li><strong>Rule-based Attacks:</strong> Transformation bekannter Wörter mit Regeln (Großbuchstabe am Anfang, Zahl am Ende, Leet-Speak). Tools wie Hashcat haben tausende solcher Regeln.</li>
+                        </ol>
+
+                        <div class="concept-insight criminal">
+                            <span class="insight-icon">🎭</span>
+                            <p><strong>Criminal Thinking:</strong> Mit einer modernen GPU (z.B. RTX 4090) können Angreifer <strong>100 Milliarden MD5-Hashes pro Sekunde</strong> testen. Ein 8-Zeichen-Passwort mit allen Zeichentypen ist in wenigen Stunden geknackt. Bei langsamen Hashes wie bcrypt sind es nur ~100.000 pro Sekunde — ein gewaltiger Unterschied.</p>
+                        </div>
+
+                        <h4>Sichere vs. unsichere Hash-Algorithmen</h4>
+                        <table class="entropy-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithmus</th>
+                                    <th>Geschwindigkeit</th>
+                                    <th>Bewertung</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>MD5</td>
+                                    <td>~100 Milliarden/s</td>
+                                    <td class="verdict-negative">Unsicher</td>
+                                </tr>
+                                <tr>
+                                    <td>SHA-1</td>
+                                    <td>~30 Milliarden/s</td>
+                                    <td class="verdict-negative">Unsicher</td>
+                                </tr>
+                                <tr>
+                                    <td>SHA-256</td>
+                                    <td>~10 Milliarden/s</td>
+                                    <td class="verdict-warning">Nicht empfohlen</td>
+                                </tr>
+                                <tr class="highlight-row">
+                                    <td>bcrypt</td>
+                                    <td>~100.000/s</td>
+                                    <td class="verdict-positive">Empfohlen</td>
+                                </tr>
+                                <tr class="highlight-row">
+                                    <td>Argon2</td>
+                                    <td>Konfigurierbar</td>
+                                    <td class="verdict-positive">State of the Art</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="concept-insight scientific">
+                            <span class="insight-icon">🔬</span>
+                            <p><strong>Scientific Thinking:</strong> Das OWASP Password Storage Cheat Sheet empfiehlt Argon2id als primären Algorithmus, gefolgt von bcrypt. MD5 und SHA-Familie sind für Passwörter <strong>nicht geeignet</strong>, da sie zu schnell sind — sie wurden für Datenintegrität entwickelt, nicht für Passwort-Speicherung.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-block">
+                    <div class="concept-header">
+                        <span class="concept-icon">📊</span>
+                        <h3>Was ist Entropie?</h3>
+                    </div>
+                    <div class="concept-content">
+                        <p><strong>Entropie</strong> misst die "Zufälligkeit" oder Unvorhersagbarkeit eines Passworts in Bits. Sie gibt an, wie viele Ja/Nein-Fragen ein Angreifer beantworten müsste, um das Passwort zu erraten.</p>
+
+                        <div class="entropy-formula">
+                            <p><strong>Formel:</strong> Entropie = log₂(Anzahl möglicher Kombinationen)</p>
+                            <p>Oder vereinfacht: Entropie = Länge × log₂(Zeichensatzgröße)</p>
+                        </div>
+
+                        <p>Ein Passwort mit <strong>n Bits Entropie</strong> erfordert im Durchschnitt 2<sup>n-1</sup> Versuche zum Knacken (bei reinem Brute-Force).</p>
+
+                        <h4>Entropie-Beispiele</h4>
+                        <table class="entropy-table">
+                            <thead>
+                                <tr>
+                                    <th>Passwort-Typ</th>
+                                    <th>Beispiel</th>
+                                    <th>Entropie</th>
+                                    <th>Kombinationen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>4-stellige PIN</td>
+                                    <td><code>1234</code></td>
+                                    <td>~13 Bits</td>
+                                    <td>10.000</td>
+                                </tr>
+                                <tr>
+                                    <td>8 Zeichen (nur Kleinbuchstaben)</td>
+                                    <td><code>passwort</code></td>
+                                    <td>~38 Bits</td>
+                                    <td>208 Milliarden</td>
+                                </tr>
+                                <tr>
+                                    <td>8 Zeichen (alle Typen)</td>
+                                    <td><code>Pa$$w0rd</code></td>
+                                    <td>~52 Bits</td>
+                                    <td>6,1 Billiarden</td>
+                                </tr>
+                                <tr>
+                                    <td>4 zufällige Wörter (Diceware)</td>
+                                    <td><code>correct-horse-battery</code></td>
+                                    <td>~51 Bits</td>
+                                    <td>3,6 Billiarden</td>
+                                </tr>
+                                <tr>
+                                    <td>12 Zeichen (alle Typen)</td>
+                                    <td><code>Kx9#mL2!pQ@w</code></td>
+                                    <td>~78 Bits</td>
+                                    <td>4,7 × 10²³</td>
+                                </tr>
+                                <tr class="highlight-row">
+                                    <td>16 Zeichen (alle Typen)</td>
+                                    <td><code>Kx9#mL2!pQ@wZr4$</code></td>
+                                    <td>~105 Bits</td>
+                                    <td>3,7 × 10³¹</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="concept-insight scientific">
+                            <span class="insight-icon">🔬</span>
+                            <p><strong>Scientific Thinking:</strong> NIST empfiehlt mindestens <strong>60+ Bits Entropie</strong> für sichere Passwörter. Das bedeutet: Entweder 12+ zufällige Zeichen mit allen Zeichentypen, oder 5+ zufällige Wörter aus einer großen Wortliste.</p>
+                        </div>
+
+                        <h4>Warum "echte" Entropie oft niedriger ist</h4>
+                        <p>Die theoretische Entropie geht von <strong>völlig zufälliger</strong> Zeichenwahl aus. Menschen wählen aber vorhersehbar — und Angreifer wissen das:</p>
+
+                        <div class="warning-box">
+                            <ul>
+                                <li><code>Password1!</code> hat theoretisch ~66 Bits, aber praktisch ~10 Bits (Top-100 Passwort)</li>
+                                <li><code>Sommer2024!</code> folgt einem bekannten Muster → stark reduzierte Entropie</li>
+                                <li>Leet-Speak (<code>p@ssw0rd</code>) wird von Cracking-Tools automatisch getestet</li>
+                                <li>Großbuchstabe am Anfang + Zahl/Sonderzeichen am Ende ist ein bekanntes Muster</li>
+                            </ul>
+                        </div>
+
+                        <div class="concept-insight criminal">
+                            <span class="insight-icon">🎭</span>
+                            <p><strong>Criminal Thinking:</strong> Angreifer nutzen keine reine Brute-Force. Sie verwenden <strong>Hybrid-Attacken</strong>: Wörterbücher + Regeln + Muster aus echten Datenlecks. Ein Passwort wie "Michael1990!" sieht komplex aus, folgt aber einem Muster, das in Sekunden geknackt wird.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-block">
+                    <div class="concept-header">
+                        <span class="concept-icon">⏱️</span>
+                        <h3>Cracking-Zeiten verstehen</h3>
+                    </div>
+                    <div class="concept-content">
+                        <p>Die Zeit zum Knacken eines Passworts hängt von mehreren Faktoren ab:</p>
+
+                        <ul>
+                            <li><strong>Hash-Algorithmus:</strong> bcrypt ist ~1 Million mal langsamer als MD5</li>
+                            <li><strong>Hardware:</strong> Eine RTX 4090 ist ~100x schneller als eine CPU</li>
+                            <li><strong>Angriffstyp:</strong> Online (rate-limited) vs. Offline (unbegrenzt)</li>
+                            <li><strong>Passwort-Entropie:</strong> Jedes zusätzliche Bit verdoppelt die Zeit</li>
+                        </ul>
+
+                        <h4>Geschätzte Cracking-Zeiten (MD5, RTX 4090)</h4>
+                        <table class="entropy-table">
+                            <thead>
+                                <tr>
+                                    <th>Entropie</th>
+                                    <th>Kombinationen</th>
+                                    <th>Zeit (MD5)</th>
+                                    <th>Zeit (bcrypt)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>30 Bits</td>
+                                    <td>~1 Milliarde</td>
+                                    <td>< 1 Sekunde</td>
+                                    <td>~3 Stunden</td>
+                                </tr>
+                                <tr>
+                                    <td>40 Bits</td>
+                                    <td>~1 Billion</td>
+                                    <td>~10 Sekunden</td>
+                                    <td>~4 Monate</td>
+                                </tr>
+                                <tr>
+                                    <td>50 Bits</td>
+                                    <td>~1 Billiarde</td>
+                                    <td>~3 Stunden</td>
+                                    <td>~350 Jahre</td>
+                                </tr>
+                                <tr>
+                                    <td>60 Bits</td>
+                                    <td>~1 Trillion</td>
+                                    <td>~4 Monate</td>
+                                    <td>~360.000 Jahre</td>
+                                </tr>
+                                <tr class="highlight-row">
+                                    <td>80 Bits</td>
+                                    <td>~10²⁴</td>
+                                    <td>~380.000 Jahre</td>
+                                    <td>Praktisch unknackbar</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="concept-insight scientific">
+                            <span class="insight-icon">🔬</span>
+                            <p><strong>Scientific Thinking:</strong> Diese Zeiten gelten für <strong>reinen Brute-Force</strong>. Bei Dictionary- und Rule-based-Attacks werden vorhersehbare Passwörter viel schneller gefunden. Ein "starkes" Passwort nützt nichts, wenn es einem bekannten Muster folgt.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-block">
+                    <div class="concept-header">
+                        <span class="concept-icon">🛡️</span>
+                        <h3>Zusammenfassung: Was macht ein sicheres Passwort?</h3>
+                    </div>
+                    <div class="concept-content">
+                        <div class="summary-grid">
+                            <div class="summary-do">
+                                <h4>✅ Empfohlen</h4>
+                                <ul>
+                                    <li>Mindestens 12-16 Zeichen oder 4+ zufällige Wörter</li>
+                                    <li>Wirklich zufällig generiert (Passwort-Manager)</li>
+                                    <li>Einzigartig für jeden Dienst</li>
+                                    <li>Passwort-Manager verwenden</li>
+                                    <li>2-Faktor-Authentifizierung aktivieren</li>
+                                </ul>
+                            </div>
+                            <div class="summary-dont">
+                                <h4>❌ Vermeiden</h4>
+                                <ul>
+                                    <li>Persönliche Informationen (Name, Geburtsdatum)</li>
+                                    <li>Wörter aus dem Wörterbuch</li>
+                                    <li>Bekannte Muster (Wort + Jahr + !)</li>
+                                    <li>Gleiches Passwort für mehrere Dienste</li>
+                                    <li>Einfache Leet-Speak-Substitutionen</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cta-box">
+                            <p>Testen Sie Ihr Passwort und generieren Sie sichere Alternativen:</p>
+                            <a href="tester.html" class="btn btn-primary">Zum Passwort-Tester →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Ein Projekt im Rahmen des Kurses "Denkweisen der Informatik"</p>
+            <p class="footer-sub">Analyse von Passwort-Sicherheitsnormen durch Scientific Thinking und Criminal Thinking</p>
+            <p class="footer-team">Stefan Mallaun und Emir Takhaviev</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

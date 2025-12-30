@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quellen | Passwort-Sicherheit Analyse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🔐</span>
+                <span class="logo-text">Passwort-Sicherheit</span>
+            </a>
+            <button class="nav-toggle" aria-label="Navigation umschalten">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Startseite</a></li>
+                <li><a href="tester.html" class="nav-link">Passwort-Tester</a></li>
+                <li><a href="grundlagen.html" class="nav-link">Grundlagen</a></li>
+                <li><a href="analyse.html" class="nav-link">Normenanalyse</a></li>
+                <li><a href="about.html" class="nav-link active">Quellen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="about-hero">
+            <div class="container">
+                <h1>Quellen</h1>
+                <p class="about-intro">Alle Quellen und Referenzen, die für dieses Projekt verwendet wurden.</p>
+            </div>
+        </section>
+
+        <section class="about-sources">
+            <div class="container">
+                <div class="sources-categories">
+                    <div class="source-category">
+                        <h3>Offizielle Richtlinien</h3>
+                        <ul class="sources-list">
+                            <li>
+                                <a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">
+                                    NIST SP 800-63B: Digital Identity Guidelines
+                                </a>
+                                <span class="source-desc">Aktuelle US-Bundesrichtlinien für Passwort-Sicherheit (2017)</span>
+                            </li>
+                            <li>
+                                <a href="https://docs.microsoft.com/en-us/microsoft-365/admin/misc/password-policy-recommendations" target="_blank" rel="noopener">
+                                    Microsoft: Password Policy Recommendations
+                                </a>
+                                <span class="source-desc">Microsofts aktualisierte Empfehlungen für Passwortrichtlinien</span>
+                            </li>
+                            <li>
+                                <a href="https://techcommunity.microsoft.com/blog/microsoft-security-baselines/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903/701084" target="_blank" rel="noopener">
+                                    Microsoft Security Baseline (2019)
+                                </a>
+                                <span class="source-desc">Entfernung der Passwort-Rotation: "Periodic password expiration is an ancient and obsolete mitigation"</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="source-category">
+                        <h3>Akademische Forschung</h3>
+                        <ul class="sources-list">
+                            <li>
+                                <span class="source-title">Ur, B. et al. (2015). "I Added '!' at the End to Make It Secure"</span>
+                                <span class="source-desc">Studie über Nutzerverhalten bei Komplexitätsanforderungen (SOUPS)</span>
+                            </li>
+                            <li>
+                                <span class="source-title">Zhang, Y. et al. (2010). "The Security of Modern Password Expiration"</span>
+                                <span class="source-desc">Analyse von Passwort-Rotationsmustern (ACM CCS)</span>
+                            </li>
+                            <li>
+                                <span class="source-title">Bonneau, J. (2012). "The Science of Guessing"</span>
+                                <span class="source-desc">Statistische Analyse von Passwort-Verteilungen (IEEE S&P)</span>
+                            </li>
+                            <li>
+                                <span class="source-title">Wheeler, D.L. (2016). "zxcvbn: Low-Budget Password Strength Estimation"</span>
+                                <span class="source-desc">Algorithmus für realistische Passwortstärke-Schätzung (USENIX Security)</span>
+                            </li>
+                            <li>
+                                <span class="source-title">Adams, A. & Sasse, M.A. (1999). "Users Are Not the Enemy"</span>
+                                <span class="source-desc">Grundlegende Arbeit zu Usability und Sicherheit (Communications of the ACM)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="source-category">
+                        <h3>Technische Ressourcen</h3>
+                        <ul class="sources-list">
+                            <li>
+                                <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">
+                                    Have I Been Pwned
+                                </a>
+                                <span class="source-desc">Datenbank kompromittierter Passwörter von Troy Hunt</span>
+                            </li>
+                            <li>
+                                <a href="https://github.com/dropbox/zxcvbn" target="_blank" rel="noopener">
+                                    zxcvbn (Dropbox)
+                                </a>
+                                <span class="source-desc">Open-Source Passwort-Stärke-Schätzer</span>
+                            </li>
+                            <li>
+                                <a href="https://www.hivesystems.com/password-table" target="_blank" rel="noopener">
+                                    Hive Systems: Password Table (2025)
+                                </a>
+                                <span class="source-desc">Aktuelle Daten zu Passwort-Cracking-Zeiten (RTX 5090 Benchmarks)</span>
+                            </li>
+                            <li>
+                                <a href="https://www.eff.org/dice" target="_blank" rel="noopener">
+                                    EFF Diceware
+                                </a>
+                                <span class="source-desc">Wortliste für sichere Passphrasen</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="source-category">
+                        <h3>Weiterführende Literatur</h3>
+                        <ul class="sources-list">
+                            <li>
+                                <a href="https://xkcd.com/936/" target="_blank" rel="noopener">
+                                    XKCD: Password Strength
+                                </a>
+                                <span class="source-desc">Der berühmte Comic, der den Passphrase-Ansatz populär machte</span>
+                            </li>
+                            <li>
+                                <span class="source-title">Schneier, B. (2000). "Secrets and Lies"</span>
+                                <span class="source-desc">Klassiker über die menschliche Seite der Sicherheit</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Ein Projekt im Rahmen des Kurses "Denkweisen der Informatik"</p>
+            <p class="footer-sub">Analyse von Passwort-Sicherheitsnormen durch Scientific Thinking und Criminal Thinking</p>
+            <p class="footer-team">Stefan Mallaun und Emir Takhaviev</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

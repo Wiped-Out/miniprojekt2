@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normenanalyse | Passwort-Sicherheit Analyse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🔐</span>
+                <span class="logo-text">Passwort-Sicherheit</span>
+            </a>
+            <button class="nav-toggle" aria-label="Navigation umschalten">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Startseite</a></li>
+                <li><a href="tester.html" class="nav-link">Passwort-Tester</a></li>
+                <li><a href="grundlagen.html" class="nav-link">Grundlagen</a></li>
+                <li><a href="analyse.html" class="nav-link active">Normenanalyse</a></li>
+                <li><a href="about.html" class="nav-link">Quellen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="analyse-hero">
+            <div class="container">
+                <h1>Normenanalyse</h1>
+                <p class="analyse-intro">Sechs gängige Passwort-Sicherheitsnormen kritisch analysiert durch die Linse von Scientific Thinking und Criminal Thinking.</p>
+            </div>
+        </section>
+
+        <section class="norms-overview">
+            <div class="container">
+                <div class="norm-nav">
+                    <a href="#mindestlaenge" class="norm-nav-item">Mindestlänge</a>
+                    <a href="#komplexitaet" class="norm-nav-item">Komplexität</a>
+                    <a href="#rotation" class="norm-nav-item">Rotation</a>
+                    <a href="#indikatoren" class="norm-nav-item">Indikatoren</a>
+                    <a href="#blacklists" class="norm-nav-item">Blacklists</a>
+                    <a href="#passphrase" class="norm-nav-item">Passphrase</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Norm 1: Mindestlänge -->
+        <section class="norm-section" id="mindestlaenge">
+            <div class="container">
+                <div class="norm-header">
+                    <span class="norm-number">01</span>
+                    <h2>Mindestlänge (8+ Zeichen)</h2>
+                    <div class="norm-verdict verdict-warning">
+                        <span class="verdict-icon">⚠️</span>
+                        <span>Mit Einschränkungen empfohlen</span>
+                    </div>
+                </div>
+
+                <div class="norm-description">
+                    <p>Die Mindestlänge von 8 Zeichen ist seit Jahrzehnten der Standard für Passwort-Anforderungen. Sie basiert auf der Annahme, dass längere Passwörter mathematisch schwerer zu knacken sind, da die Anzahl möglicher Kombinationen exponentiell wächst.</p>
+                </div>
+
+                <div class="perspectives-grid">
+                    <div class="perspective-card scientific">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🔬</span>
+                            <h3>Scientific Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Mathematisch betrachtet erhöht jedes zusätzliche Zeichen die Anzahl möglicher Kombinationen erheblich. Bei einem Zeichensatz von 94 Zeichen (Groß-/Kleinbuchstaben, Zahlen, Sonderzeichen) ergeben sich bei 8 Zeichen etwa 6,1 Billiarden Möglichkeiten (94<sup>8</sup>).</p>
+
+                            <p>Allerdings zeigt die Forschung, dass <strong>8 Zeichen heute nicht mehr ausreichend sind</strong>. Mit modernen GPUs können 8-Zeichen-Passwörter in wenigen Stunden bis Tagen geknackt werden, abhängig vom verwendeten Hash-Algorithmus. Eine Studie von Hive Systems (2023) zeigt, dass ein 8-Zeichen-Passwort mit allen Zeichentypen bei MD5-Hashing in nur 5 Minuten geknackt werden kann.</p>
+
+                            <p>Das NIST empfiehlt in seinen aktuellen Richtlinien (SP 800-63B) eine <strong>Mindestlänge von 8 Zeichen nur als absolutes Minimum</strong> und ermutigt zu längeren Passwörtern. Die Empfehlung für höhere Sicherheitsstufen liegt bei mindestens 15 Zeichen.</p>
+
+                            <div class="evidence-box">
+                                <h4>Wissenschaftliche Evidenz</h4>
+                                <ul>
+                                    <li>NIST SP 800-63B (2017): Mindestens 8 Zeichen, besser mehr</li>
+                                    <li>Hive Systems (2023): 8-Zeichen-Passwörter in Minuten bis Stunden knackbar</li>
+                                    <li>Florêncio & Herley (2007): Längere Passwörter werden oft aufgeschrieben</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card criminal">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🎭</span>
+                            <h3>Criminal Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Aus Angreifer-Perspektive ist die 8-Zeichen-Mindestanforderung ein Geschenk. <strong>Menschen wählen vorhersehbar die minimale erforderliche Länge</strong>. Wenn ein System 8 Zeichen verlangt, haben die meisten Passwörter genau 8 Zeichen — das reduziert den Suchraum erheblich.</p>
+
+                            <p>Angreifer nutzen diese Vorhersehbarkeit gezielt aus. Dictionary-Angriffe und Rainbow-Tables sind auf gängige Passwortlängen optimiert. Zudem werden häufig <strong>Wörter mit Zahlen-Suffix</strong> verwendet (<code>password1</code>, <code>summer23</code>), die leicht zu erraten sind.</p>
+
+                            <p>Das "Layer 8 Problem" zeigt sich hier deutlich: Die technische Maßnahme (Mindestlänge) führt zu einem vorhersehbaren menschlichen Verhalten, das Angreifer ausnutzen können. Statt zufällige 8-Zeichen-Kombinationen zu wählen, verwenden Nutzer Wörter und Muster, die den effektiven Suchraum drastisch reduzieren.</p>
+
+                            <div class="attack-box">
+                                <h4>Typische Angriffsmuster</h4>
+                                <ul>
+                                    <li>Brute-Force optimiert auf genau 8 Zeichen</li>
+                                    <li>Dictionary-Angriffe mit gängigen Wort+Zahl-Kombinationen</li>
+                                    <li>Rainbow-Tables für häufige Hash-Algorithmen</li>
+                                    <li>Credential Stuffing mit bekannten 8-Zeichen-Passwörtern</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="norm-conclusion">
+                    <h4>Fazit</h4>
+                    <p>Die Mindestlänge von 8 Zeichen ist veraltet und bietet heute nur noch minimalen Schutz. <strong>Empfehlung: Mindestens 12-16 Zeichen</strong>, oder besser noch der Einsatz von Passphrasen. Die Länge sollte betont werden, nicht die Komplexität — längere, einfache Passwörter sind oft sicherer als kurze, komplexe.</p>
+                </div>
+
+                <div class="norm-sources">
+                    <h4>Quellen</h4>
+                    <ul>
+                        <li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B: Digital Identity Guidelines</a></li>
+                        <li><a href="https://www.hivesystems.com/password-table" target="_blank" rel="noopener">Hive Systems: Password Table 2025</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Norm 2: Komplexitätsanforderungen -->
+        <section class="norm-section" id="komplexitaet">
+            <div class="container">
+                <div class="norm-header">
+                    <span class="norm-number">02</span>
+                    <h2>Komplexitätsanforderungen</h2>
+                    <div class="norm-verdict verdict-negative">
+                        <span class="verdict-icon">❌</span>
+                        <span>Nicht empfohlen</span>
+                    </div>
+                </div>
+
+                <div class="norm-description">
+                    <p>Viele Systeme verlangen eine Kombination aus Großbuchstaben, Kleinbuchstaben, Zahlen und Sonderzeichen. Diese Anforderungen sollen die Entropie erhöhen und Brute-Force-Angriffe erschweren.</p>
+                </div>
+
+                <div class="perspectives-grid">
+                    <div class="perspective-card scientific">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🔬</span>
+                            <h3>Scientific Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Die Idee hinter Komplexitätsanforderungen ist mathematisch nachvollziehbar: Ein größerer Zeichensatz erhöht die Anzahl möglicher Kombinationen. Theoretisch hat ein 8-Zeichen-Passwort mit allen Zeichentypen (94 Zeichen) mehr Entropie als eines nur mit Kleinbuchstaben (26 Zeichen).</p>
+
+                            <p>Die wissenschaftliche Realität zeigt jedoch ein anderes Bild. <strong>Studien belegen konsistent, dass erzwungene Komplexität die tatsächliche Sicherheit nicht verbessert</strong>. Menschen reagieren auf Komplexitätsanforderungen vorhersehbar:</p>
+
+                            <ul>
+                                <li>Großbuchstabe am Anfang (<code>Password</code>)</li>
+                                <li>Zahl am Ende (<code>Password1</code>)</li>
+                                <li>Sonderzeichen am Ende (<code>Password1!</code>)</li>
+                            </ul>
+
+                            <p>Das NIST hat 2017 in einer wegweisenden Aktualisierung seiner Richtlinien <strong>explizit von Komplexitätsanforderungen abgeraten</strong>. Die Begründung: Sie erhöhen die kognitive Last für Nutzer, ohne die Sicherheit proportional zu verbessern.</p>
+
+                            <div class="evidence-box">
+                                <h4>Wissenschaftliche Evidenz</h4>
+                                <ul>
+                                    <li>NIST SP 800-63B: "Verifiers SHOULD NOT impose other composition rules"</li>
+                                    <li>Ur et al. (2015): Komplexitätsregeln führen zu vorhersehbaren Mustern</li>
+                                    <li>Shay et al. (2016): Längere Passwörter ohne Komplexitätsregeln sind sicherer</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card criminal">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🎭</span>
+                            <h3>Criminal Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Komplexitätsanforderungen sind aus Angreifer-Sicht ein Segen. Sie zwingen Nutzer in <strong>vorhersehbare Muster</strong>, die Angriffe effizienter machen statt sie zu erschweren.</p>
+
+                            <p>Moderne Cracking-Tools wie Hashcat und John the Ripper nutzen sogenannte "Mangling Rules", die genau diese menschlichen Muster abbilden. Eine typische Regel transformiert <code>password</code> automatisch zu:</p>
+
+                            <ul>
+                                <li><code>Password</code> (Erster Buchstabe groß)</li>
+                                <li><code>Password1</code> (+ Zahl)</li>
+                                <li><code>Password1!</code> (+ Sonderzeichen)</li>
+                                <li><code>P@ssword1!</code> (+ Leet-Speak)</li>
+                            </ul>
+
+                            <p>Diese Regeln reduzieren den effektiven Suchraum von Milliarden auf wenige Tausend realistische Varianten. <strong>Die vermeintliche Komplexität ist eine Illusion</strong> — sie schützt vor naiven Brute-Force-Angriffen, aber nicht vor intelligenten Dictionary-Angriffen.</p>
+
+                            <div class="attack-box">
+                                <h4>Typische Angriffsmuster</h4>
+                                <ul>
+                                    <li>Rule-based Dictionary-Angriffe (Hashcat, John)</li>
+                                    <li>Leet-Speak Substitution (<code>@</code> für <code>a</code>, <code>3</code> für <code>e</code>)</li>
+                                    <li>Suffix-Angriffe (Jahreszahlen, <code>!</code>, <code>1</code>)</li>
+                                    <li>Pattern-basierte Wörterbücher aus Datenlecks</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="norm-conclusion">
+                    <h4>Fazit</h4>
+                    <p>Komplexitätsanforderungen sind ein Paradebeispiel für "Security Theater" — Maßnahmen, die Sicherheit suggerieren, ohne sie zu liefern. <strong>Empfehlung: Komplexität nicht erzwingen</strong>, stattdessen Längeanforderungen erhöhen und Passphrasen fördern. Nutzer sollten frei wählen können, welche Zeichentypen sie verwenden.</p>
+                </div>
+
+                <div class="norm-sources">
+                    <h4>Quellen</h4>
+                    <ul>
+                        <li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B: Digital Identity Guidelines</a></li>
+                        <li>Ur, B. et al. (2015). "I Added '!' at the End to Make It Secure" — Symposium on Usable Privacy and Security</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Norm 3: Passwort-Rotation -->
+        <section class="norm-section" id="rotation">
+            <div class="container">
+                <div class="norm-header">
+                    <span class="norm-number">03</span>
+                    <h2>Passwort-Rotation (90 Tage)</h2>
+                    <div class="norm-verdict verdict-negative">
+                        <span class="verdict-icon">❌</span>
+                        <span>Nicht empfohlen</span>
+                    </div>
+                </div>
+
+                <div class="norm-description">
+                    <p>Viele Organisationen verlangen, dass Passwörter regelmäßig geändert werden — typischerweise alle 90 Tage. Diese Praxis war jahrzehntelang Standard in Unternehmensrichtlinien.</p>
+                </div>
+
+                <div class="perspectives-grid">
+                    <div class="perspective-card scientific">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🔬</span>
+                            <h3>Scientific Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Die ursprüngliche Begründung für regelmäßige Passwortänderungen basierte auf der Annahme, dass kompromittierte Passwörter nach einiger Zeit "ablaufen" und damit unbrauchbar werden. Diese Logik ignoriert jedoch mehrere Faktoren.</p>
+
+                            <p><strong>Forschung zeigt konsistent negative Effekte</strong> von erzwungener Rotation:</p>
+
+                            <ul>
+                                <li>Nutzer wählen schwächere Passwörter, die leichter zu merken sind</li>
+                                <li>Passwörter werden inkrementell geändert (<code>Summer2023</code> → <code>Summer2024</code>)</li>
+                                <li>Passwörter werden häufiger aufgeschrieben</li>
+                                <li>Die Belastung für IT-Support steigt durch vergessene Passwörter</li>
+                            </ul>
+
+                            <p>Sowohl NIST (2017) als auch Microsoft (2019) haben ihre Empfehlungen revidiert und raten <strong>explizit von regelmäßiger Passwort-Rotation ab</strong>. Die einzige sinnvolle Rotation ist nach einem bekannten oder vermuteten Sicherheitsvorfall.</p>
+
+                            <div class="evidence-box">
+                                <h4>Wissenschaftliche Evidenz</h4>
+                                <ul>
+                                    <li>NIST SP 800-63B: "Verifiers SHOULD NOT require memorized secrets to be changed arbitrarily"</li>
+                                    <li>Zhang et al. (2010): 41% der neuen Passwörter aus alten ableitbar</li>
+                                    <li>Microsoft (2019): Entfernung der Rotationsanforderung aus Security Baseline</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card criminal">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🎭</span>
+                            <h3>Criminal Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Erzwungene Passwortrotation spielt Angreifern in die Hände durch <strong>vorhersehbare Änderungsmuster</strong>. Wenn ein Angreifer ein altes Passwort kennt, kann er das neue oft erraten.</p>
+
+                            <p>Typische Muster bei erzwungener Rotation:</p>
+
+                            <ul>
+                                <li><code>CompanyName2023!</code> → <code>CompanyName2024!</code></li>
+                                <li><code>Spring2023</code> → <code>Summer2023</code> → <code>Fall2023</code></li>
+                                <li><code>Password1</code> → <code>Password2</code> → <code>Password3</code></li>
+                            </ul>
+
+                            <p>Angreifer nutzen diese Muster mit spezialisierten Tools. Wenn ein Datenleck Passwörter von vor 6 Monaten enthält, sind die aktuellen Passwörter oft nur minimale Variationen. <strong>Password-Spraying-Angriffe</strong> werden sogar einfacher, da Nutzer nach einer Rotation häufig schwächere, merkbare Passwörter wählen.</p>
+
+                            <div class="attack-box">
+                                <h4>Typische Angriffsmuster</h4>
+                                <ul>
+                                    <li>Inkrementelle Passwort-Vorhersage aus alten Leaks</li>
+                                    <li>Saison/Jahr-basierte Wörterbücher</li>
+                                    <li>Password-Spraying kurz nach Rotationszyklen</li>
+                                    <li>Social Engineering ("Ihr Passwort muss geändert werden")</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="norm-conclusion">
+                    <h4>Fazit</h4>
+                    <p>Regelmäßige Passwortrotation ist kontraproduktiv und sollte abgeschafft werden. <strong>Empfehlung: Passwörter nur bei konkretem Verdacht auf Kompromittierung ändern</strong>. Stattdessen auf starke, einzigartige Passwörter mit Passwort-Manager setzen und Datenleck-Monitoring (wie Have I Been Pwned) implementieren.</p>
+                </div>
+
+                <div class="norm-sources">
+                    <h4>Quellen</h4>
+                    <ul>
+                        <li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B: Digital Identity Guidelines</a></li>
+                        <li><a href="https://techcommunity.microsoft.com/blog/microsoft-security-baselines/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903/701084" target="_blank" rel="noopener">Microsoft Security Baseline (2019): Entfernung der Passwort-Rotation</a></li>
+                        <li>Zhang, Y. et al. (2010). "The Security of Modern Password Expiration" — ACM CCS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Norm 4: Stärkeindikatoren -->
+        <section class="norm-section" id="indikatoren">
+            <div class="container">
+                <div class="norm-header">
+                    <span class="norm-number">04</span>
+                    <h2>Stärkeindikatoren</h2>
+                    <div class="norm-verdict verdict-warning">
+                        <span class="verdict-icon">⚠️</span>
+                        <span>Mit Einschränkungen empfohlen</span>
+                    </div>
+                </div>
+
+                <div class="norm-description">
+                    <p>Passwort-Stärkeindikatoren (Password Strength Meters) zeigen visuell an, wie "stark" ein Passwort ist — typischerweise durch einen farbigen Balken von rot (schwach) bis grün (stark). Sie sollen Nutzern helfen, bessere Passwörter zu wählen.</p>
+                </div>
+
+                <div class="perspectives-grid">
+                    <div class="perspective-card scientific">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🔬</span>
+                            <h3>Scientific Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Die wissenschaftliche Bewertung von Stärkeindikatoren ist gemischt. <strong>Studien zeigen, dass sie die Passwort-Stärke messbar verbessern können</strong> — aber nur, wenn sie korrekt implementiert sind.</p>
+
+                            <p>Probleme mit vielen Implementierungen:</p>
+
+                            <ul>
+                                <li>Bewertung basiert oft nur auf Zeichentypen, nicht auf tatsächlicher Sicherheit</li>
+                                <li><code>Password1!</code> wird als "stark" bewertet, ist aber trivial zu knacken</li>
+                                <li>Inkonsistente Bewertungen zwischen verschiedenen Systemen</li>
+                                <li>Keine Berücksichtigung von Wörterbüchern oder Mustern</li>
+                            </ul>
+
+                            <p>Forschung zeigt, dass <strong>gut implementierte Meter mit echtem Feedback</strong> (z.B. "Dieses Passwort wurde in einem Datenleck gefunden") deutlich effektiver sind als einfache Farbbalken. Der zxcvbn-Algorithmus von Dropbox ist ein Beispiel für einen wissenschaftlich fundierten Ansatz.</p>
+
+                            <div class="evidence-box">
+                                <h4>Wissenschaftliche Evidenz</h4>
+                                <ul>
+                                    <li>Ur et al. (2012): Stärkemeter verbessern Passwort-Entropie um 5-22 Bits</li>
+                                    <li>Wheeler (2016): zxcvbn — Realistic Password Strength Estimation</li>
+                                    <li>Carnavalet & Mannan (2014): Große Inkonsistenzen zwischen PSMs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card criminal">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🎭</span>
+                            <h3>Criminal Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Aus Angreifer-Perspektive sind schlecht implementierte Stärkeindikatoren <strong>"Security Theater"</strong> — sie vermitteln ein falsches Gefühl von Sicherheit, ohne echten Schutz zu bieten.</p>
+
+                            <p>Typische Schwächen, die Angreifer ausnutzen:</p>
+
+                            <ul>
+                                <li>Nutzer stoppen, sobald der Balken "grün" ist</li>
+                                <li>Minimale Anpassungen für "Stärke" (<code>password</code> → <code>Password1!</code>)</li>
+                                <li>Keine Prüfung gegen bekannte Passwörter</li>
+                                <li>Leet-Speak wird als "komplex" gewertet, ist aber trivial</li>
+                            </ul>
+
+                            <p>Angreifer wissen genau, welche Passwörter von gängigen Metern als "stark" bewertet werden. <strong>Diese Passwörter sind in Cracking-Wörterbüchern überrepräsentiert</strong>, weil sie so häufig gewählt werden. Ein "grüner" Balken ist keine Garantie für Sicherheit.</p>
+
+                            <div class="attack-box">
+                                <h4>Typische Angriffsmuster</h4>
+                                <ul>
+                                    <li>Wörterbücher mit "PSM-grünen" Passwörtern</li>
+                                    <li>Angriffe auf vermeintlich starke Muster</li>
+                                    <li>Ausnutzung falscher Sicherheitsgefühle</li>
+                                    <li>Reverse-Engineering von PSM-Algorithmen</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="norm-conclusion">
+                    <h4>Fazit</h4>
+                    <p>Stärkeindikatoren können nützlich sein, aber nur wenn sie <strong>korrekt implementiert</strong> sind. Einfache Farbbalken basierend auf Zeichentypen sind irreführend. <strong>Empfehlung: Verwenden Sie einen wissenschaftlich fundierten Algorithmus wie zxcvbn</strong>, kombiniert mit Wörterbuch-Checks und Datenleck-Überprüfung. Zeigen Sie konkrete Verbesserungsvorschläge statt nur Farben.</p>
+                </div>
+
+                <div class="norm-sources">
+                    <h4>Quellen</h4>
+                    <ul>
+                        <li><a href="https://github.com/dropbox/zxcvbn" target="_blank" rel="noopener">Dropbox: zxcvbn Password Strength Estimator</a></li>
+                        <li>Ur, B. et al. (2012). "How Does Your Password Measure Up?" — SOUPS</li>
+                        <li>de Carnavalet, X. & Mannan, M. (2014). "From Very Weak to Very Strong" — USENIX Security</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Norm 5: Wörterbuch-Blacklists -->
+        <section class="norm-section" id="blacklists">
+            <div class="container">
+                <div class="norm-header">
+                    <span class="norm-number">05</span>
+                    <h2>Wörterbuch-Blacklists</h2>
+                    <div class="norm-verdict verdict-positive">
+                        <span class="verdict-icon">✅</span>
+                        <span>Empfohlen</span>
+                    </div>
+                </div>
+
+                <div class="norm-description">
+                    <p>Wörterbuch-Blacklists blockieren die Verwendung von bekannten schwachen Passwörtern, häufigen Wörtern und kompromittierten Passwörtern aus Datenlecks. NIST empfiehlt diese Praxis ausdrücklich.</p>
+                </div>
+
+                <div class="perspectives-grid">
+                    <div class="perspective-card scientific">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🔬</span>
+                            <h3>Scientific Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Wörterbuch-Blacklists adressieren ein fundamentales Problem: <strong>Menschen wählen vorhersehbare Passwörter</strong>. Analysen von Datenlecks zeigen, dass ein kleiner Prozentsatz aller möglichen Passwörter einen überproportional großen Anteil der tatsächlich verwendeten Passwörter ausmacht.</p>
+
+                            <p>Die wissenschaftliche Basis ist solide:</p>
+
+                            <ul>
+                                <li>Die Top-1000 Passwörter decken etwa 14% aller Konten ab (Bonneau, 2012)</li>
+                                <li>Die Top-1-Million Passwörter decken über 30% ab</li>
+                                <li>Diese Passwörter werden bei Angriffen zuerst getestet</li>
+                            </ul>
+
+                            <p>NIST SP 800-63B empfiehlt explizit: <strong>"Verifiers SHALL compare the prospective secrets against a list that contains values known to be commonly-used, expected, or compromised."</strong> Diese Liste sollte Wörterbücher, Kontext-spezifische Wörter (Firmenname, Username) und kompromittierte Passwörter enthalten.</p>
+
+                            <div class="evidence-box">
+                                <h4>Wissenschaftliche Evidenz</h4>
+                                <ul>
+                                    <li>NIST SP 800-63B: Explizite Empfehlung für Blacklists</li>
+                                    <li>Bonneau (2012): Statistik über Passwort-Verteilung</li>
+                                    <li>Have I Been Pwned: Über 600 Millionen kompromittierte Passwörter</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card criminal">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🎭</span>
+                            <h3>Criminal Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Wörterbuch-Blacklists sind aus Angreifer-Perspektive eine echte Hürde — aber <strong>nur wenn sie umfassend implementiert sind</strong>. Angreifer haben Strategien entwickelt, um einfache Blacklists zu umgehen.</p>
+
+                            <p>Typische Umgehungsversuche:</p>
+
+                            <ul>
+                                <li>Leet-Speak: <code>password</code> → <code>p@ssw0rd</code></li>
+                                <li>Anhängen: <code>password</code> → <code>password123</code></li>
+                                <li>Keyboard-Walks: <code>qwerty</code> → <code>qwerty123!</code></li>
+                                <li>Kontext-Ignoranz: <code>CompanyName2024</code> nicht in generischer Liste</li>
+                            </ul>
+
+                            <p>Effektive Blacklists müssen daher <strong>dynamisch und kontextbezogen</strong> sein. Sie sollten Transformationen erkennen, Kontext-Wörter einbeziehen und regelmäßig mit neuen Leak-Daten aktualisiert werden. Statische Listen mit nur den Top-100 Passwörtern sind leicht zu umgehen.</p>
+
+                            <div class="attack-box">
+                                <h4>Typische Angriffsmuster</h4>
+                                <ul>
+                                    <li>Leet-Speak-Transformationen</li>
+                                    <li>Suffix/Prefix-Angriffe auf blacklisted Wörter</li>
+                                    <li>Kontext-spezifische Passwörter (nicht in generischer Liste)</li>
+                                    <li>Neue Passwörter aus aktuellen Leaks</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="norm-conclusion">
+                    <h4>Fazit</h4>
+                    <p>Wörterbuch-Blacklists sind eine der effektivsten Sicherheitsmaßnahmen — <strong>wenn sie richtig implementiert sind</strong>. Empfehlung: Verwenden Sie umfassende Listen (mindestens Top-100.000), integrieren Sie Datenleck-Daten (HIBP), erkennen Sie Transformationen (Leet-Speak), und fügen Sie kontextbezogene Wörter hinzu (Firmenname, Service-Name, Username).</p>
+                </div>
+
+                <div class="norm-sources">
+                    <h4>Quellen</h4>
+                    <ul>
+                        <li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B: Digital Identity Guidelines</a></li>
+                        <li><a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Have I Been Pwned: Pwned Passwords</a></li>
+                        <li>Bonneau, J. (2012). "The Science of Guessing" — IEEE S&P</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Norm 6: Passphrase-Ansatz -->
+        <section class="norm-section" id="passphrase">
+            <div class="container">
+                <div class="norm-header">
+                    <span class="norm-number">06</span>
+                    <h2>Passphrase-Ansatz</h2>
+                    <div class="norm-verdict verdict-positive">
+                        <span class="verdict-icon">✅</span>
+                        <span>Empfohlen</span>
+                    </div>
+                </div>
+
+                <div class="norm-description">
+                    <p>Statt komplexer Zeichenkombinationen verwendet der Passphrase-Ansatz mehrere zufällig gewählte Wörter als Passwort, z.B. <code>correct-horse-battery-staple</code>. Dieser Ansatz wurde durch einen XKCD-Comic populär gemacht.</p>
+                </div>
+
+                <div class="perspectives-grid">
+                    <div class="perspective-card scientific">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🔬</span>
+                            <h3>Scientific Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Die Mathematik hinter Passphrasen ist überzeugend. Bei einer Wortliste von 7.776 Wörtern (Diceware) liefert jedes Wort etwa 12,9 Bits Entropie. <strong>Vier zufällige Wörter ergeben etwa 51 Bits</strong> — vergleichbar mit einem 10-Zeichen-Zufallspasswort, aber deutlich leichter zu merken.</p>
+
+                            <p>Die wissenschaftlichen Vorteile:</p>
+
+                            <ul>
+                                <li>Hohe Entropie bei guter Merkbarkeit</li>
+                                <li>Keine komplexen Regeln nötig</li>
+                                <li>Skalierbar: Mehr Wörter = mehr Sicherheit</li>
+                                <li>Reduzierte kognitive Last für Nutzer</li>
+                            </ul>
+
+                            <p>Studien bestätigen, dass Nutzer Passphrasen <strong>weniger oft aufschreiben</strong> und seltener vergessen als komplexe Passwörter. Die XKCD-Methode ist wissenschaftlich fundiert, solange die Wörter <strong>wirklich zufällig</strong> gewählt werden.</p>
+
+                            <div class="evidence-box">
+                                <h4>Wissenschaftliche Evidenz</h4>
+                                <ul>
+                                    <li>NIST SP 800-63B: Längere Passwörter fördern, Komplexität nicht erzwingen</li>
+                                    <li>Shay et al. (2012): Passphrasen sind merkbarer als komplexe Passwörter</li>
+                                    <li>Keith et al. (2007): Weniger Helpdesk-Anfragen bei Passphrasen</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perspective-card criminal">
+                        <div class="perspective-header">
+                            <span class="perspective-icon">🎭</span>
+                            <h3>Criminal Thinking</h3>
+                        </div>
+                        <div class="perspective-content">
+                            <p>Passphrasen sind für Angreifer deutlich schwieriger zu knacken als komplexe Passwörter — <strong>aber nur wenn sie korrekt erstellt werden</strong>. Die größte Schwachstelle ist menschliche Nicht-Zufälligkeit.</p>
+
+                            <p>Probleme aus Angreifer-Perspektive:</p>
+
+                            <ul>
+                                <li>Nutzer wählen oft thematisch verwandte Wörter</li>
+                                <li>Beliebte Phrasen und Zitate sind angreifbar</li>
+                                <li>Song-Lyrics, Filmzitate, Sprichwörter sind in Wörterbüchern</li>
+                                <li>Persönliche Bezüge (Hobbys, Haustiere) reduzieren Entropie</li>
+                            </ul>
+
+                            <p>Ein Beispiel: <code>i-love-my-dog</code> sieht aus wie eine Passphrase, ist aber trivial zu erraten. <strong>Angreifer haben spezialisierte Wörterbücher</strong> für Phrasen, die grammatikalisch sinnvoll sind oder kulturelle Bezüge haben. Die Entropie von <code>correct-horse-battery-staple</code> gilt nur bei echter Zufallsauswahl.</p>
+
+                            <div class="attack-box">
+                                <h4>Typische Angriffsmuster</h4>
+                                <ul>
+                                    <li>Phrase-basierte Wörterbücher</li>
+                                    <li>Markov-Ketten für grammatikalische Phrasen</li>
+                                    <li>Zitat- und Lyrics-Datenbanken</li>
+                                    <li>Kombinator-Angriffe auf kleine Wortlisten</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="norm-conclusion">
+                    <h4>Fazit</h4>
+                    <p>Passphrasen sind eine der besten Alternativen zu traditionellen Passwörtern — <strong>wenn sie wirklich zufällig generiert werden</strong>. Empfehlung: Verwenden Sie einen Passphrase-Generator mit einer großen Wortliste (Diceware, EFF). Mindestens 4 Wörter für Standard-Sicherheit, 6+ für hohe Sicherheit. Vermeiden Sie selbst gewählte Phrasen — der menschliche Geist ist nicht zufällig.</p>
+                </div>
+
+                <div class="norm-sources">
+                    <h4>Quellen</h4>
+                    <ul>
+                        <li><a href="https://xkcd.com/936/" target="_blank" rel="noopener">XKCD: Password Strength</a></li>
+                        <li><a href="https://www.eff.org/dice" target="_blank" rel="noopener">EFF: Diceware Passphrase</a></li>
+                        <li>Shay, R. et al. (2012). "Correct Horse Battery Staple" — SOUPS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <div class="container">
+                <h2>Zusammenfassung</h2>
+                <div class="summary-table-wrapper">
+                    <table class="summary-table">
+                        <thead>
+                            <tr>
+                                <th>Norm</th>
+                                <th>Traditionelle Ansicht</th>
+                                <th>Wissenschaftliche Bewertung</th>
+                                <th>Empfehlung</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mindestlänge 8 Zeichen</td>
+                                <td>Standard seit Jahrzehnten</td>
+                                <td>Veraltet, zu kurz</td>
+                                <td class="verdict-warning">12-16 Zeichen</td>
+                            </tr>
+                            <tr>
+                                <td>Komplexitätsanforderungen</td>
+                                <td>Mehr Zeichentypen = sicherer</td>
+                                <td>Führt zu vorhersehbaren Mustern</td>
+                                <td class="verdict-negative">Nicht erzwingen</td>
+                            </tr>
+                            <tr>
+                                <td>90-Tage-Rotation</td>
+                                <td>Limitiert Schaden bei Kompromittierung</td>
+                                <td>Schwächt Passwörter</td>
+                                <td class="verdict-negative">Nur bei Verdacht</td>
+                            </tr>
+                            <tr>
+                                <td>Stärkeindikatoren</td>
+                                <td>Hilft Nutzern bei der Wahl</td>
+                                <td>Nur wenn korrekt implementiert</td>
+                                <td class="verdict-warning">Mit echtem Feedback</td>
+                            </tr>
+                            <tr>
+                                <td>Wörterbuch-Blacklists</td>
+                                <td>Blockiert bekannte Passwörter</td>
+                                <td>Effektiv gegen häufige Angriffe</td>
+                                <td class="verdict-positive">Umfassend implementieren</td>
+                            </tr>
+                            <tr>
+                                <td>Passphrase-Ansatz</td>
+                                <td>Neuere Alternative</td>
+                                <td>Hohe Entropie + gute Usability</td>
+                                <td class="verdict-positive">Mit Zufallsgenerator</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Ein Projekt im Rahmen des Kurses "Denkweisen der Informatik"</p>
+            <p class="footer-sub">Analyse von Passwort-Sicherheitsnormen durch Scientific Thinking und Criminal Thinking</p>
+            <p class="footer-team">Stefan Mallaun und Emir Takhaviev</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
